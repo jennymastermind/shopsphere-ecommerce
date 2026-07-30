@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ShopSphere | Modern E-Commerce Product Catalog</title>
+
+    <meta name="description"
+          content="ShopSphere is a modern responsive e-commerce product catalog built using HTML, CSS and JavaScript with client-side routing, dynamic product rendering, search, filtering, sorting, shopping cart and LocalStorage.">
+
+    <meta name="keywords"
+          content="HTML, CSS, JavaScript, E-Commerce, Product Catalog, Shopping Cart, Frontend Project, Responsive Website">
+
+    <meta name="author"
+          content="Areeba">
+
+    <meta name="robots"
+          content="index, follow">
+
+    <meta property="og:title"
+          content="ShopSphere | Modern E-Commerce Product Catalog">
+
+    <meta property="og:description"
+          content="Professional e-commerce frontend application built with HTML, CSS and JavaScript.">
+
+    <meta property="og:type"
+          content="website">
+
+    <meta property="og:image"
+          content="images/hero-banner.jpg">
+
+    <link rel="icon"
+          href="favicon.ico">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="stylesheet"
+          href="responsive.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="container">
+
+            <nav class="navbar"
+                 aria-label="Primary Navigation">
+
+                <a href="#home"
+                   class="logo"
+                   id="logo">
+
+                    <img src="images/logo.png"
+                         alt="ShopSphere Logo">
+
+                    <span>ShopSphere</span>
+
+                </a>
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle Navigation"
+                        aria-expanded="false"
+                        aria-controls="navigationMenu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <ul class="nav-links"
+                    id="navigationMenu">
+
+                    <li>
+                        <a href="#home"
+                           class="nav-link active">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#products"
+                           class="nav-link">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#categories"
+                           class="nav-link">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#about"
+                           class="nav-link">
+                            About
+                        </a>
+                    </li>
+
+                </ul>
+
+                <button class="cart-button"
+                        id="cartButton"
+                        type="button"
+                        aria-label="Open Shopping Cart">
+
+                    <span class="cart-icon">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </span>
+
+                    <span class="cart-text">
+                        Cart
+                    </span>
+
+                    <span class="cart-count"
+                          id="cartCount">
+                        0
+                    </span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main id="app">
+
+        <section class="hero"
+                 id="home"
+                 data-route="home">
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="hero-badge">
+                        New Collection 2026
+                    </span>
+
+                    <h1>
+                        Discover Quality Products for Your Everyday Lifestyle
+                    </h1>
+
+                    <p>
+
+                        ShopSphere brings together premium electronics, fashion, accessories and books in one modern shopping experience. Explore products instantly with smart search, category filters, sorting options and a responsive shopping cart.
+
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button class="btn primary-btn"
+                                id="shopNowButton"
+                                type="button">
+
+                            Shop Now
+
+                        </button>
+
+                        <button class="btn secondary-btn"
+                                id="exploreButton"
+                                type="button">
+
+                            Explore Products
+
+                        </button>
+
+                    </div>
+
+                    <div class="hero-stats">
+
+                        <article class="stat-card">
+
+                            <h2>12+</h2>
+
+                            <p>Products</p>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <h2>4</h2>
+
+                            <p>Categories</p>
+
+                        </article>
+
+                        <article class="stat-card">
+
+                            <h2>100%</h2>
+
+                            <p>Responsive</p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <img src="images/hero-banner.png"
+                         alt="Modern Online Shopping"
+                         loading="eager">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="controls"
+                 id="categories"
+                 data-route="products">
+
+            <div class="container">
+
+                <div class="controls-wrapper">
+
+                    <div class="search-box">
+
+                        <label for="searchInput"
+                               class="visually-hidden">
+
+                            Search Products
+
+                        </label>
+
+                        <input type="search"
+                               id="searchInput"
+                               class="search-input"
+                               placeholder="Search Products..."
+                               autocomplete="off"
+                               aria-label="Search Products">
+
+                    </div>
+
+                    <div class="filter-box">
+
+                        <label for="categoryFilter"
+                               class="visually-hidden">
+
+                            Filter by Category
+
+                        </label>
+
+                        <select id="categoryFilter"
+                                class="filter-select"
+                                aria-label="Filter by Category">
+
+                            <option value="all">All Categories</option>
+
+                            <option value="electronics">Electronics</option>
+
+                            <option value="fashion">Fashion</option>
+
+                            <option value="accessories">Accessories</option>
+
+                            <option value="books">Books</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="sort-box">
+
+                        <label for="sortSelect"
+                               class="visually-hidden">
+
+                            Sort Products
+
+                        </label>
+
+                        <select id="sortSelect"
+                                class="sort-select"
+                                aria-label="Sort Products">
+
+                            <option value="default">Featured</option>
+
+                            <option value="low-high">Price: Low to High</option>
+
+                            <option value="high-low">Price: High to Low</option>
+
+                            <option value="a-z">Name: A-Z</option>
+
+                            <option value="z-a">Name: Z-A</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+                <section class="products-section"
+                 id="products"
+                 data-route="products">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2 class="section-title">
+
+                            Featured Products
+
+                        </h2>
+
+                        <p class="section-description">
+
+                            Explore our carefully selected collection of premium products.
+
+                        </p>
+
+                    </div>
+
+                    <div class="product-summary">
+
+                        <span>
+
+                            Total Products:
+
+                        </span>
+
+                        <strong id="productCount">
+
+                           0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="loading-state"
+                     id="loadingState">
+
+                    <p>
+
+                        Loading products...
+
+                    </p>
+
+                </div>
+
+                <div class="empty-state"
+                     id="emptyState"
+                     hidden>
+
+                    <i class="fa-solid fa-box-open"></i>
+
+                    <h3>
+
+                        No Products Found
+
+                    </h3>
+
+                    <p>
+
+                        Try searching with another keyword or choose a different category.
+
+                    </p>
+
+                </div>
+
+                <div class="products-grid"
+                     id="productGrid"
+                     aria-live="polite">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <aside class="cart-sidebar"
+               id="cartSection"
+               data-route="cart"
+               aria-labelledby="cartHeading">
+
+            <div class="cart-header">
+
+                <h2 id="cartHeading">
+
+                    Shopping Cart
+
+                </h2>
+
+                <button
+                    type="button"
+                    id="closeCartButton"
+                    class="close-cart-button"
+                    aria-label="Close Cart">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="cart-items"
+                 id="cartItems">
+
+            </div>
+
+            <div class="cart-empty"
+                 id="cartEmptyState">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <p>
+
+                    Your cart is currently empty.
+
+                </p>
+
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="cart-info">
+
+                    <div class="cart-row">
+
+                        <span>
+
+                            Items
+
+                        </span>
+
+                        <strong id="totalItems">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="cart-row">
+
+                        <span>
+
+                            Total
+
+                        </span>
+
+                        <strong id="totalPrice">
+
+                            $0.00
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="checkoutButton"
+                    class="checkout-button">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                    Proceed to Checkout
+
+                </button>
+
+                <button
+                    type="button"
+                    id="clearCartButton"
+                    class="clear-cart-button">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Clear Cart
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <section class="about-section"
+                 id="about"
+                 data-route="about">
+
+            <div class="container">
+
+                <div class="about-content">
+
+                    <h2 class="section-title">
+
+                        About ShopSphere
+
+                    </h2>
+
+                    <p>
+
+                        ShopSphere is a modern frontend e-commerce product catalog built using HTML, CSS and JavaScript. It demonstrates modular project architecture, client-side routing, dynamic rendering, responsive layouts, search, filtering, sorting, LocalStorage and shopping cart functionality in a production-ready web application.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <button
+            type="button"
+            class="back-to-top"
+            id="backToTop"
+            aria-label="Back To Top">
+
+            <i class="fa-solid fa-arrow-up"></i>
+
+        </button>
+
+    </main>
+
+        <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+
+                    <a href="#home"
+                       class="footer-logo">
+
+                        <img src="images/logo.png"
+                             alt="ShopSphere Logo">
+
+                        <span>
+
+                            ShopSphere
+
+                        </span>
+
+                    </a>
+
+                    <p>
+
+                        ShopSphere is a modern responsive e-commerce product catalog built using HTML, CSS and JavaScript with modular architecture, client-side routing, LocalStorage, dynamic rendering, search, filtering, sorting and shopping cart functionality.
+
+                    </p>
+
+                </div>
+
+                <div class="footer-links">
+
+                    <h3>
+
+                        Quick Links
+
+                    </h3>
+
+                    <ul>
+
+                        <li>
+
+                            <a href="#home">
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="#products">
+
+                                Products
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="#categories">
+
+                                Categories
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="#about">
+
+                                About
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-contact">
+
+                    <h3>
+
+                        Contact
+
+                    </h3>
+
+                    <ul>
+
+                        <li>
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            Email: support@shopsphere.com
+
+                        </li>
+
+                        <li>
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            Phone: +1 (555) 123-4567
+
+                        </li>
+
+                        <li>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                           Available: Monday - Saturday
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <div class="footer-social">
+
+                    <h3>
+
+                        Follow Us
+
+                    </h3>
+
+                    <div class="social-links">
+
+                        <a href="#"
+                           aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <a href="#"
+                           aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <a href="#"
+                           aria-label="LinkedIn">
+
+                            <i class="fa-brands fa-linkedin-in"></i>
+
+                        </a>
+
+                        <a href="#"
+                           aria-label="GitHub">
+
+                            <i class="fa-brands fa-github"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+
+                    © 2026 ShopSphere. All Rights Reserved.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script type="module"
+            src="script.js"></script>
+
+</body>
+
+</html>
